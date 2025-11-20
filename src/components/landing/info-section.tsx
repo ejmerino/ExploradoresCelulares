@@ -4,7 +4,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Microscope, Activity, Dna } from "lucide-react";
+import { Microscope, Dna, Bot, BookOpen } from "lucide-react";
 import { Icons } from "@/components/icons";
 
 const infoCards = [
@@ -12,25 +12,25 @@ const infoCards = [
     icon: <Icons.Cell className="h-10 w-10 text-primary" />,
     title: "¿Qué es una Célula?",
     description:
-      "Las células son las unidades básicas de todos los seres vivos. Son tan pequeñas que necesitas un microscopio para verlas. La teoría celular incluye 3 postulados: unidad de origen, de estructura y de función.",
+      "Las células son las unidades básicas de todos los seres vivos. ¡Son como los ladrillos de una casa! Son tan pequeñas que necesitas un microscopio para verlas.",
   },
   {
-    icon: <Activity className="h-10 w-10 text-accent" />,
-    title: "La Membrana",
+    icon: <BookOpen className="h-10 w-10 text-accent" />,
+    title: "La Teoría Celular",
     description:
-      "La membrana es como el portero de la célula. Regula el paso de sustancias, decidiendo qué entra y qué sale para mantener todo en equilibrio.",
+      "¡Una idea súper importante! Nos dice que 1) todos los seres vivos están hechos de células, 2) las funciones vitales ocurren en ellas y 3) toda célula viene de otra célula.",
   },
   {
     icon: <Dna className="h-10 w-10 text-primary" />,
-    title: "El Núcleo",
+    title: "El Núcleo: El Cerebro",
     description:
-      "El núcleo es el centro de control. Contiene el material genético (ADN), que son las instrucciones para todo lo que la célula hace.",
+      "El núcleo es el centro de control. Contiene el ADN, que son las instrucciones secretas para todo lo que la célula debe hacer, ¡como un director de orquesta!",
   },
   {
     icon: <Microscope className="h-10 w-10 text-accent" />,
-    title: "El Citoplasma",
+    title: "Tipos de Células",
     description:
-      "Es una sustancia gelatinosa que llena la célula y alberga a los organelos: mitocondrias, ribosomas, cloroplastos, y más. ¡Aquí ocurre toda la acción!",
+      "Existen dos súper equipos: las Procariotas (sin un núcleo ordenado) y las Eucariotas (con un núcleo bien definido). ¡Los animales y plantas somos del equipo Eucariota!",
   },
 ];
 
@@ -49,10 +49,10 @@ export function InfoSection() {
         {infoCards.map((card) => (
           <Card
             key={card.title}
-            className="group transform transition-transform duration-300 hover:-translate-y-2 hover:shadow-xl"
+            className="group transform transition-transform duration-300 hover:-translate-y-2 hover:shadow-xl dark:border-primary/20 dark:hover:border-primary/40 dark:bg-background"
           >
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-lg font-medium font-headline">
+              <CardTitle className="text-xl font-bold font-headline">
                 {card.title}
               </CardTitle>
               {card.icon}

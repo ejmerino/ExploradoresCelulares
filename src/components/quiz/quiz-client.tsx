@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import {
   Card,
   CardContent,
@@ -14,7 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Progress } from "@/components/ui/progress";
-import { CheckCircle2, XCircle, Award, RotateCw } from "lucide-react";
+import { CheckCircle2, XCircle, Award, RotateCw, TimerIcon } from "lucide-react";
 import { questions as questionBank } from "@/lib/questions";
 import { cn } from "@/lib/utils";
 
@@ -26,6 +26,7 @@ const getShuffledQuestions = (count: number) => {
 };
 
 const QUIZ_LENGTH = 5;
+const TIME_PER_QUESTION = 15; // seconds
 
 export function QuizClient() {
   const [quizState, setQuizState] = useState<QuizState>("welcome");
@@ -35,15 +36,55 @@ export function QuizClient() {
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [isAnswerChecked, setIsAnswerChecked] = useState(false);
   const [score, setScore] = useState(0);
+  const [timeLeft, setTimeLeft] = useState(TIME_PER_QUESTION);
+
+  // Audio refs
+  const correctSound = useRef<HTMLAudioElement | null>(null);
+  const incorrectSound = useRef<HTMLAudioElement | null>(null);
+  const tickSound = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
+    // We can only initialize Audio on the client
+    correctSound.current = new Audio("/audio/correct.mp3");
+    incorrectSound.current = new Audio("/audio/incorrect.mp3");
+    tickSound.current = new Audio("/audio/tick.mp3");
+    tickSound.current.loop = true;
     setQuestions(getShuffledQuestions(QUIZ_LENGTH));
   }, []);
+
+  useEffect(() => {
+    if (quizState !== "playing" || isAnswerChecked) {
+      tickSound.current?.pause();
+      return;
+    };
+
+    if (timeLeft <= 5 && timeLeft > 0) {
+      tickSound.current?.play();
+    } else {
+      tickSound.current?.pause();
+      if(tickSound.current) tickSound.current.currentTime = 0;
+    }
+
+    if (timeLeft === 0) {
+      handleCheckAnswer();
+      return;
+    }
+
+    const timer = setInterval(() => {
+      setTimeLeft((prev) => prev - 1);
+    }, 1000);
+
+    return () => {
+      clearInterval(timer);
+    }
+  }, [quizState, timeLeft, isAnswerChecked]);
+
 
   const handleStartQuiz = (e: React.FormEvent) => {
     e.preventDefault();
     if (userName.trim()) {
       setQuizState("playing");
+      setTimeLeft(TIME_PER_QUESTION);
     }
   };
 
@@ -54,10 +95,16 @@ export function QuizClient() {
   };
 
   const handleCheckAnswer = () => {
-    if (!selectedAnswer) return;
+    if (isAnswerChecked) return;
+    tickSound.current?.pause();
+    if(tickSound.current) tickSound.current.currentTime = 0;
+    
     setIsAnswerChecked(true);
     if (selectedAnswer === questions[currentQuestionIndex].correctAnswer) {
       setScore((prev) => prev + 1);
+      correctSound.current?.play();
+    } else {
+      incorrectSound.current?.play();
     }
   };
 
@@ -66,6 +113,7 @@ export function QuizClient() {
       setCurrentQuestionIndex((prev) => prev + 1);
       setSelectedAnswer(null);
       setIsAnswerChecked(false);
+      setTimeLeft(TIME_PER_QUESTION);
     } else {
       setQuizState("finished");
     }
@@ -92,14 +140,16 @@ export function QuizClient() {
     if (percentage >= 20) return "¡Buen comienzo! ¡Sigue explorando para aprender más!";
     return "¡No te preocupes! Todo gran científico empieza por algún lado. ¡Inténtalo de nuevo!";
   }, [score]);
+  
+  const timerColor = timeLeft <= 5 ? 'text-destructive' : 'text-primary';
 
   if (quizState === "welcome") {
     return (
       <div className="flex h-full flex-col items-center justify-center p-4">
         <Card className="w-full max-w-md animate-in fade-in-50 zoom-in-95">
           <CardHeader>
-            <CardTitle className="text-2xl font-bold text-center font-headline">¡Bienvenido al Desafío Celular!</CardTitle>
-            <CardDescription className="text-center">
+            <CardTitle className="text-3xl font-bold text-center font-headline">¡Bienvenido al Desafío Celular!</CardTitle>
+            <CardDescription className="text-center pt-2">
               Ingresa tu nombre para comenzar tu exploración.
             </CardDescription>
           </CardHeader>
@@ -112,10 +162,11 @@ export function QuizClient() {
                 value={userName}
                 onChange={(e) => setUserName(e.target.value)}
                 required
+                className="text-center text-lg"
               />
             </CardContent>
             <CardFooter>
-              <Button type="submit" className="w-full" disabled={!userName.trim()}>
+              <Button type="submit" size="lg" className="w-full" disabled={!userName.trim()}>
                 Comenzar a Explorar
               </Button>
             </CardFooter>
@@ -128,15 +179,21 @@ export function QuizClient() {
   if (quizState === "playing" && currentQuestion) {
     return (
       <div className="flex h-full flex-col items-center justify-center p-4">
-        <Card key={currentQuestionIndex} className="w-full max-w-2xl animate-in fade-in-50">
+        <Card key={currentQuestionIndex} className="w-full max-w-2xl animate-in fade-in-50 slide-in-from-bottom-10">
           <CardHeader>
-            <div className="mb-4">
-              <p className="text-sm font-medium text-primary mb-2">
-                Pregunta {currentQuestionIndex + 1} de {questions.length}
-              </p>
-              <Progress value={progress} className="w-full" />
+             <div className="flex justify-between items-center mb-4">
+              <div>
+                <p className="text-sm font-medium text-primary mb-2">
+                  Pregunta {currentQuestionIndex + 1} de {questions.length}
+                </p>
+                <Progress value={progress} className="w-full" />
+              </div>
+              <div className={cn("flex items-center gap-2 font-bold text-lg", timerColor)}>
+                <TimerIcon className="h-6 w-6" />
+                <span>{timeLeft}s</span>
+              </div>
             </div>
-            <CardTitle className="text-xl font-headline">{currentQuestion.question}</CardTitle>
+            <CardTitle className="text-2xl font-headline">{currentQuestion.question}</CardTitle>
           </CardHeader>
           <CardContent>
             <RadioGroup onValueChange={handleAnswerSelect} value={selectedAnswer || ""}>
@@ -144,21 +201,21 @@ export function QuizClient() {
                 const isSelected = selectedAnswer === option;
                 const isTheCorrectAnswer = option === currentQuestion.correctAnswer;
                 return (
-                  <div key={option}>
+                  <div key={option} className="my-2">
                     <Label
                       htmlFor={option}
                       className={cn(
-                        "flex items-center space-x-3 rounded-lg border p-4 transition-all",
+                        "flex items-center space-x-3 rounded-lg border p-4 transition-all text-lg",
                         "cursor-pointer hover:bg-accent/50",
-                        isSelected && "border-primary ring-2 ring-primary",
-                        isAnswerChecked && isTheCorrectAnswer && "border-green-500 bg-green-500/10 text-green-700 dark:text-green-400",
+                        !isAnswerChecked && isSelected && "border-primary ring-2 ring-primary",
+                        isAnswerChecked && isTheCorrectAnswer && "border-green-500 bg-green-500/10 text-green-700 dark:text-green-400 font-bold animate-in zoom-in-105",
                         isAnswerChecked && isSelected && !isTheCorrectAnswer && "border-red-500 bg-red-500/10 text-red-700 dark:text-red-400"
                       )}
                     >
-                      <RadioGroupItem value={option} id={option} className="h-5 w-5" disabled={isAnswerChecked} />
+                      <RadioGroupItem value={option} id={option} className="h-6 w-6" disabled={isAnswerChecked} />
                       <span className="font-medium flex-1">{option}</span>
-                      {isAnswerChecked && isTheCorrectAnswer && <CheckCircle2 className="h-5 w-5 text-green-500" />}
-                      {isAnswerChecked && isSelected && !isTheCorrectAnswer && <XCircle className="h-5 w-5 text-red-500" />}
+                      {isAnswerChecked && isTheCorrectAnswer && <CheckCircle2 className="h-6 w-6 text-green-500" />}
+                      {isAnswerChecked && isSelected && !isTheCorrectAnswer && <XCircle className="h-6 w-6 text-red-500" />}
                     </Label>
                   </div>
                 );
@@ -167,16 +224,16 @@ export function QuizClient() {
           </CardContent>
           <CardFooter className="flex-col items-stretch space-y-4">
             {isAnswerChecked && (
-               <div className={cn("rounded-lg p-3 text-sm", isCorrect ? "bg-green-500/10 text-green-700 dark:text-green-400" : "bg-red-500/10 text-red-700 dark:text-red-400")}>
+               <div className={cn("rounded-lg p-3 text-base text-center font-bold", isCorrect ? "bg-green-500/10 text-green-700 dark:text-green-400" : "bg-red-500/10 text-red-700 dark:text-red-400")}>
                 {isCorrect ? "¡Correcto!" : `La respuesta correcta es: ${currentQuestion.correctAnswer}`}
               </div>
             )}
             {!isAnswerChecked ? (
-              <Button onClick={handleCheckAnswer} disabled={!selectedAnswer} className="w-full">
+              <Button onClick={handleCheckAnswer} disabled={!selectedAnswer} className="w-full" size="lg">
                 Verificar Respuesta
               </Button>
             ) : (
-              <Button onClick={handleNextQuestion} className="w-full">
+              <Button onClick={handleNextQuestion} className="w-full" size="lg">
                 {currentQuestionIndex < questions.length - 1 ? "Siguiente Pregunta" : "Finalizar Cuestionario"}
               </Button>
             )}
@@ -191,18 +248,18 @@ export function QuizClient() {
       <div className="flex h-full flex-col items-center justify-center p-4">
         <Card className="w-full max-w-md text-center animate-in fade-in-50 zoom-in-95">
           <CardHeader>
-            <Award className="mx-auto h-16 w-16 text-accent" />
-            <CardTitle className="text-2xl font-bold font-headline mt-4">¡Felicitaciones, {userName}!</CardTitle>
-            <CardDescription>{resultMessage}</CardDescription>
+            <Award className="mx-auto h-20 w-20 text-accent animate-in zoom-in-50 [animation-delay:200ms]" />
+            <CardTitle className="text-3xl font-bold font-headline mt-4">¡Felicitaciones, {userName}!</CardTitle>
+            <CardDescription className="text-lg">{resultMessage}</CardDescription>
           </CardHeader>
           <CardContent>
-            <p className="text-4xl font-bold text-primary">
+            <p className="text-6xl font-bold text-primary">
               {score} / {questions.length}
             </p>
-            <p className="text-sm text-muted-foreground mt-1">Respuestas Correctas</p>
+            <p className="text-md text-muted-foreground mt-1">Respuestas Correctas</p>
           </CardContent>
           <CardFooter>
-            <Button onClick={handlePlayAgain} className="w-full">
+            <Button onClick={handlePlayAgain} className="w-full" size="lg">
               <RotateCw className="mr-2 h-4 w-4" />
               Jugar de Nuevo
             </Button>

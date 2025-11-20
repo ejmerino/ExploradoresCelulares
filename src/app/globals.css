@@ -10,23 +10,23 @@
     --card-foreground: 222.2 84% 4.9%;
     --popover: 210 40% 100%;
     --popover-foreground: 222.2 84% 4.9%;
-    /* Primary: Navy Blue (#00308F) */
-    --primary: 217 100% 28%;
+    /* Primary: Bright Blue */
+    --primary: 217 91% 60%;
     --primary-foreground: 210 40% 98%;
-    /* Secondary: Sky Blue (#87CEEB) */
-    --secondary: 197 71% 73%;
-    --secondary-foreground: 217 100% 28%;
+    /* Secondary: Light Cyan */
+    --secondary: 180 50% 90%;
+    --secondary-foreground: 217 91% 60%;
     --muted: 210 40% 96.1%;
     --muted-foreground: 215.4 16.3% 46.9%;
-    /* Accent: Gold (#FFD700) */
-    --accent: 51 100% 50%;
+    /* Accent: Sunny Yellow */
+    --accent: 48 96% 59%;
     --accent-foreground: 222.2 84% 4.9%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 217 100% 28%;
-    --radius: 0.8rem;
+    --ring: 217 91% 60%;
+    --radius: 1rem;
   }
 
   .dark {
@@ -36,22 +36,22 @@
     --card-foreground: 210 40% 98%;
     --popover: 222.2 84% 4.9%;
     --popover-foreground: 210 40% 98%;
-    /* Primary: Gold (#FFD700) in dark mode */
-    --primary: 51 100% 50%;
+    /* Primary: Sunny Yellow */
+    --primary: 48 96% 59%;
     --primary-foreground: 222.2 84% 4.9%;
-    /* Secondary: Darker blue */
+    /* Secondary: Dark Blue */
     --secondary: 217 32.6% 17.5%;
     --secondary-foreground: 210 40% 98%;
     --muted: 217.2 32.6% 17.5%;
     --muted-foreground: 215 20.2% 65.1%;
-    /* Accent: Sky Blue (#87CEEB) in dark mode */
-    --accent: 197 71% 73%;
-    --accent-foreground: 222.2 84% 4.9%;
+    /* Accent: Bright Blue */
+    --accent: 217 91% 60%;
+    --accent-foreground: 210 40% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
-    --ring: 51 100% 50%;
+    --ring: 48 96% 59%;
   }
 }
 

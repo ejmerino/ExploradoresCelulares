@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-image",
+      "description": "A vibrant abstract image representing cellular biology",
+      "imageUrl": "https://images.unsplash.com/photo-1754149613858-bf3ccdb7a759?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGJpb2xvZ3l8ZW58MHx8fHwxNzYzNjEwMjMxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract biology"
+    },
+    {
+      "id": "cell-structure",
+      "description": "A diagram of an animal cell structure",
+      "imageUrl": "https://images.unsplash.com/photo-1707733260992-73ff6dbed163?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjZWxsJTIwZGlhZ3JhbXxlbnwwfHx8fDE3NjM2NzYyMzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cell diagram"
+    },
+    {
+      "id": "mitochondria",
+      "description": "An illustration of mitochondria, the powerhouse of the cell",
+      "imageUrl": "https://images.unsplash.com/photo-1607073606268-05ba53ffcf3b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtaXRvY2hvbmRyaWElMjBpbGx1c3RyYXRpb258ZW58MHx8fHwxNzYzNjc2MjM2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mitochondria illustration"
+    },
+    {
+      "id": "dna-strands",
+      "description": "A rendering of DNA double helix strands",
+      "imageUrl": "https://images.unsplash.com/photo-1633167606207-d840b5070fc2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkbmElMjBzdHJhbmRzfGVufDB8fHx8MTc2MzY3NjIzNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dna strands"
+    }
+  ]
 }

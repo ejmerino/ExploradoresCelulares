@@ -1,0 +1,217 @@
+"use client";
+
+import { useState, useEffect, useMemo } from "react";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Progress } from "@/components/ui/progress";
+import { CheckCircle2, XCircle, Award, RotateCw } from "lucide-react";
+import { questions as questionBank } from "@/lib/questions";
+import { cn } from "@/lib/utils";
+
+type QuizState = "welcome" | "playing" | "finished";
+type Question = typeof questionBank[0];
+
+// Function to shuffle array and get the first N items
+const getShuffledQuestions = (count: number) => {
+  return [...questionBank].sort(() => 0.5 - Math.random()).slice(0, count);
+};
+
+const QUIZ_LENGTH = 5;
+
+export function QuizClient() {
+  const [quizState, setQuizState] = useState<QuizState>("welcome");
+  const [userName, setUserName] = useState("");
+  const [questions, setQuestions] = useState<Question[]>([]);
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
+  const [isAnswerChecked, setIsAnswerChecked] = useState(false);
+  const [score, setScore] = useState(0);
+
+  useEffect(() => {
+    setQuestions(getShuffledQuestions(QUIZ_LENGTH));
+  }, []);
+
+  const handleStartQuiz = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (userName.trim()) {
+      setQuizState("playing");
+    }
+  };
+
+  const handleAnswerSelect = (answer: string) => {
+    if (!isAnswerChecked) {
+      setSelectedAnswer(answer);
+    }
+  };
+
+  const handleCheckAnswer = () => {
+    if (!selectedAnswer) return;
+    setIsAnswerChecked(true);
+    if (selectedAnswer === questions[currentQuestionIndex].correctAnswer) {
+      setScore((prev) => prev + 1);
+    }
+  };
+
+  const handleNextQuestion = () => {
+    if (currentQuestionIndex < questions.length - 1) {
+      setCurrentQuestionIndex((prev) => prev + 1);
+      setSelectedAnswer(null);
+      setIsAnswerChecked(false);
+    } else {
+      setQuizState("finished");
+    }
+  };
+
+  const handlePlayAgain = () => {
+    setScore(0);
+    setCurrentQuestionIndex(0);
+    setSelectedAnswer(null);
+    setIsAnswerChecked(false);
+    setUserName("");
+    setQuestions(getShuffledQuestions(QUIZ_LENGTH));
+    setQuizState("welcome");
+  };
+
+  const currentQuestion = questions[currentQuestionIndex];
+  const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+  const isCorrect = isAnswerChecked && selectedAnswer === currentQuestion?.correctAnswer;
+
+  const resultMessage = useMemo(() => {
+    const percentage = (score / QUIZ_LENGTH) * 100;
+    if (percentage === 100) return "Stellar performance! You're a biology whiz!";
+    if (percentage >= 60) return "Great job! You know your cells well!";
+    if (percentage >= 20) return "Good start! Keep exploring to learn more!";
+    return "No worries! Every great scientist starts somewhere. Try again!";
+  }, [score]);
+
+  if (quizState === "welcome") {
+    return (
+      <div className="flex h-full flex-col items-center justify-center p-4">
+        <Card className="w-full max-w-md animate-in fade-in-50 zoom-in-95">
+          <CardHeader>
+            <CardTitle className="text-2xl font-bold text-center font-headline">Welcome to the Cell Challenge!</CardTitle>
+            <CardDescription className="text-center">
+              Enter your name to begin your exploration.
+            </CardDescription>
+          </CardHeader>
+          <form onSubmit={handleStartQuiz}>
+            <CardContent className="space-y-4">
+              <Label htmlFor="name">Explorer's Name</Label>
+              <Input
+                id="name"
+                placeholder="e.g., Alex"
+                value={userName}
+                onChange={(e) => setUserName(e.target.value)}
+                required
+              />
+            </CardContent>
+            <CardFooter>
+              <Button type="submit" className="w-full" disabled={!userName.trim()}>
+                Start Exploring
+              </Button>
+            </CardFooter>
+          </form>
+        </Card>
+      </div>
+    );
+  }
+
+  if (quizState === "playing" && currentQuestion) {
+    return (
+      <div className="flex h-full flex-col items-center justify-center p-4">
+        <Card key={currentQuestionIndex} className="w-full max-w-2xl animate-in fade-in-50">
+          <CardHeader>
+            <div className="mb-4">
+              <p className="text-sm font-medium text-primary mb-2">
+                Question {currentQuestionIndex + 1} of {questions.length}
+              </p>
+              <Progress value={progress} className="w-full" />
+            </div>
+            <CardTitle className="text-xl font-headline">{currentQuestion.question}</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <RadioGroup onValueChange={handleAnswerSelect} value={selectedAnswer || ""}>
+              {currentQuestion.options.map((option) => {
+                const isSelected = selectedAnswer === option;
+                const isTheCorrectAnswer = option === currentQuestion.correctAnswer;
+                return (
+                  <div key={option}>
+                    <Label
+                      htmlFor={option}
+                      className={cn(
+                        "flex items-center space-x-3 rounded-lg border p-4 transition-all",
+                        "cursor-pointer hover:bg-accent/50",
+                        isSelected && "border-primary ring-2 ring-primary",
+                        isAnswerChecked && isTheCorrectAnswer && "border-green-500 bg-green-500/10 text-green-700 dark:text-green-400",
+                        isAnswerChecked && isSelected && !isTheCorrectAnswer && "border-red-500 bg-red-500/10 text-red-700 dark:text-red-400"
+                      )}
+                    >
+                      <RadioGroupItem value={option} id={option} className="h-5 w-5" disabled={isAnswerChecked} />
+                      <span className="font-medium flex-1">{option}</span>
+                      {isAnswerChecked && isTheCorrectAnswer && <CheckCircle2 className="h-5 w-5 text-green-500" />}
+                      {isAnswerChecked && isSelected && !isTheCorrectAnswer && <XCircle className="h-5 w-5 text-red-500" />}
+                    </Label>
+                  </div>
+                );
+              })}
+            </RadioGroup>
+          </CardContent>
+          <CardFooter className="flex-col items-stretch space-y-4">
+            {isAnswerChecked && (
+               <div className={cn("rounded-lg p-3 text-sm", isCorrect ? "bg-green-500/10 text-green-700 dark:text-green-400" : "bg-red-500/10 text-red-700 dark:text-red-400")}>
+                {isCorrect ? "Correct!" : `The correct answer is: ${currentQuestion.correctAnswer}`}
+              </div>
+            )}
+            {!isAnswerChecked ? (
+              <Button onClick={handleCheckAnswer} disabled={!selectedAnswer} className="w-full">
+                Check Answer
+              </Button>
+            ) : (
+              <Button onClick={handleNextQuestion} className="w-full">
+                {currentQuestionIndex < questions.length - 1 ? "Next Question" : "Finish Quiz"}
+              </Button>
+            )}
+          </CardFooter>
+        </Card>
+      </div>
+    );
+  }
+
+  if (quizState === "finished") {
+    return (
+      <div className="flex h-full flex-col items-center justify-center p-4">
+        <Card className="w-full max-w-md text-center animate-in fade-in-50 zoom-in-95">
+          <CardHeader>
+            <Award className="mx-auto h-16 w-16 text-accent" />
+            <CardTitle className="text-2xl font-bold font-headline mt-4">Congratulations, {userName}!</CardTitle>
+            <CardDescription>{resultMessage}</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <p className="text-4xl font-bold text-primary">
+              {score} / {questions.length}
+            </p>
+            <p className="text-sm text-muted-foreground mt-1">Correct Answers</p>
+          </CardContent>
+          <CardFooter>
+            <Button onClick={handlePlayAgain} className="w-full">
+              <RotateCw className="mr-2 h-4 w-4" />
+              Play Again
+            </Button>
+          </CardFooter>
+        </Card>
+      </div>
+    );
+  }
+
+  return null;
+}

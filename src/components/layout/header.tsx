@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Icons } from "@/components/icons";
 
@@ -14,13 +13,6 @@ export function Header() {
           </Link>
         </div>
         <div className="flex flex-1 items-center justify-end space-x-4">
-           <Image
-              src="/logos/logo.png"
-              alt="Logo del Colegio"
-              width={50}
-              height={50}
-              className="rounded-full"
-            />
           <ThemeToggle />
         </div>
       </div>

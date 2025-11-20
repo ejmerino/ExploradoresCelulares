@@ -5,7 +5,7 @@ export function Footer() {
         <div>
           <h3 className="font-bold text-primary">Proyecto Escolar</h3>
           <p className="text-sm text-muted-foreground">
-            Clase de Biología - Lic. Margarita Hernández
+            Clase de Ciencias Naturales - Lic. Margarita Hernández
           </p>
         </div>
         <div>

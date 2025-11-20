@@ -4,33 +4,33 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Atom, BatteryCharging, Dna } from "lucide-react";
+import { Microscope, Activity, Dna } from "lucide-react";
 import { Icons } from "@/components/icons";
 
 const infoCards = [
   {
     icon: <Icons.Cell className="h-10 w-10 text-primary" />,
-    title: "What is a Cell?",
+    title: "¿Qué es una Célula?",
     description:
-      "Cells are the basic building blocks of all living things. They are so tiny you need a microscope to see them!",
+      "Las células son las unidades básicas de todos los seres vivos. Son tan pequeñas que necesitas un microscopio para verlas. La teoría celular incluye 3 postulados: unidad de origen, de estructura y de función.",
   },
   {
-    icon: <BatteryCharging className="h-10 w-10 text-accent" />,
-    title: "The Powerhouse",
+    icon: <Activity className="h-10 w-10 text-accent" />,
+    title: "La Membrana",
     description:
-      "Mitochondria are the powerhouses of the cell. They work like tiny batteries to give the cell energy.",
+      "La membrana es como el portero de la célula. Regula el paso de sustancias, decidiendo qué entra y qué sale para mantener todo en equilibrio.",
   },
   {
     icon: <Dna className="h-10 w-10 text-primary" />,
-    title: "DNA: The Blueprint",
+    title: "El Núcleo",
     description:
-      "DNA holds all the instructions for a cell, telling it how to grow and work. It's like a recipe book for you!",
+      "El núcleo es el centro de control. Contiene el material genético (ADN), que son las instrucciones para todo lo que la célula hace.",
   },
   {
-    icon: <Atom className="h-10 w-10 text-accent" />,
-    title: "Amazing Ribosomes",
+    icon: <Microscope className="h-10 w-10 text-accent" />,
+    title: "El Citoplasma",
     description:
-      "Ribosomes are protein builders. They are like tiny construction workers that build everything the cell needs.",
+      "Es una sustancia gelatinosa que llena la célula y alberga a los organelos: mitocondrias, ribosomas, cloroplastos, y más. ¡Aquí ocurre toda la acción!",
   },
 ];
 
@@ -39,11 +39,10 @@ export function InfoSection() {
     <section id="features" className="container py-20 md:py-24 lg:py-32">
       <div className="mx-auto flex max-w-5xl flex-col items-center gap-4 text-center">
         <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl font-headline">
-          Explore the Microscopic Universe
+          Explora el Universo Microscópico
         </h2>
         <p className="text-muted-foreground md:text-xl/relaxed">
-          Get ready to dive deep into the world of cells. Learn fun facts about
-          these incredible structures before you test your knowledge.
+          Prepárate para sumergirte en el mundo de las células. Aprende datos curiosos sobre estas increíbles estructuras antes de poner a prueba tus conocimientos.
         </p>
       </div>
       <div className="mx-auto mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">

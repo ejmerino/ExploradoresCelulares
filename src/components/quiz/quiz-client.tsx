@@ -21,7 +21,6 @@ import { cn } from "@/lib/utils";
 type QuizState = "welcome" | "playing" | "finished";
 type Question = typeof questionBank[0];
 
-// Function to shuffle array and get the first N items
 const getShuffledQuestions = (count: number) => {
   return [...questionBank].sort(() => 0.5 - Math.random()).slice(0, count);
 };
@@ -88,10 +87,10 @@ export function QuizClient() {
 
   const resultMessage = useMemo(() => {
     const percentage = (score / QUIZ_LENGTH) * 100;
-    if (percentage === 100) return "Stellar performance! You're a biology whiz!";
-    if (percentage >= 60) return "Great job! You know your cells well!";
-    if (percentage >= 20) return "Good start! Keep exploring to learn more!";
-    return "No worries! Every great scientist starts somewhere. Try again!";
+    if (percentage === 100) return "¡Un resultado estelar! ¡Eres un genio de la biología!";
+    if (percentage >= 60) return "¡Gran trabajo! ¡Conoces bien tus células!";
+    if (percentage >= 20) return "¡Buen comienzo! ¡Sigue explorando para aprender más!";
+    return "¡No te preocupes! Todo gran científico empieza por algún lado. ¡Inténtalo de nuevo!";
   }, [score]);
 
   if (quizState === "welcome") {
@@ -99,17 +98,17 @@ export function QuizClient() {
       <div className="flex h-full flex-col items-center justify-center p-4">
         <Card className="w-full max-w-md animate-in fade-in-50 zoom-in-95">
           <CardHeader>
-            <CardTitle className="text-2xl font-bold text-center font-headline">Welcome to the Cell Challenge!</CardTitle>
+            <CardTitle className="text-2xl font-bold text-center font-headline">¡Bienvenido al Desafío Celular!</CardTitle>
             <CardDescription className="text-center">
-              Enter your name to begin your exploration.
+              Ingresa tu nombre para comenzar tu exploración.
             </CardDescription>
           </CardHeader>
           <form onSubmit={handleStartQuiz}>
             <CardContent className="space-y-4">
-              <Label htmlFor="name">Explorer's Name</Label>
+              <Label htmlFor="name">Nombre del Explorador</Label>
               <Input
                 id="name"
-                placeholder="e.g., Alex"
+                placeholder="p. ej., Alex"
                 value={userName}
                 onChange={(e) => setUserName(e.target.value)}
                 required
@@ -117,7 +116,7 @@ export function QuizClient() {
             </CardContent>
             <CardFooter>
               <Button type="submit" className="w-full" disabled={!userName.trim()}>
-                Start Exploring
+                Comenzar a Explorar
               </Button>
             </CardFooter>
           </form>
@@ -133,7 +132,7 @@ export function QuizClient() {
           <CardHeader>
             <div className="mb-4">
               <p className="text-sm font-medium text-primary mb-2">
-                Question {currentQuestionIndex + 1} of {questions.length}
+                Pregunta {currentQuestionIndex + 1} de {questions.length}
               </p>
               <Progress value={progress} className="w-full" />
             </div>
@@ -169,16 +168,16 @@ export function QuizClient() {
           <CardFooter className="flex-col items-stretch space-y-4">
             {isAnswerChecked && (
                <div className={cn("rounded-lg p-3 text-sm", isCorrect ? "bg-green-500/10 text-green-700 dark:text-green-400" : "bg-red-500/10 text-red-700 dark:text-red-400")}>
-                {isCorrect ? "Correct!" : `The correct answer is: ${currentQuestion.correctAnswer}`}
+                {isCorrect ? "¡Correcto!" : `La respuesta correcta es: ${currentQuestion.correctAnswer}`}
               </div>
             )}
             {!isAnswerChecked ? (
               <Button onClick={handleCheckAnswer} disabled={!selectedAnswer} className="w-full">
-                Check Answer
+                Verificar Respuesta
               </Button>
             ) : (
               <Button onClick={handleNextQuestion} className="w-full">
-                {currentQuestionIndex < questions.length - 1 ? "Next Question" : "Finish Quiz"}
+                {currentQuestionIndex < questions.length - 1 ? "Siguiente Pregunta" : "Finalizar Cuestionario"}
               </Button>
             )}
           </CardFooter>
@@ -193,19 +192,19 @@ export function QuizClient() {
         <Card className="w-full max-w-md text-center animate-in fade-in-50 zoom-in-95">
           <CardHeader>
             <Award className="mx-auto h-16 w-16 text-accent" />
-            <CardTitle className="text-2xl font-bold font-headline mt-4">Congratulations, {userName}!</CardTitle>
+            <CardTitle className="text-2xl font-bold font-headline mt-4">¡Felicitaciones, {userName}!</CardTitle>
             <CardDescription>{resultMessage}</CardDescription>
           </CardHeader>
           <CardContent>
             <p className="text-4xl font-bold text-primary">
               {score} / {questions.length}
             </p>
-            <p className="text-sm text-muted-foreground mt-1">Correct Answers</p>
+            <p className="text-sm text-muted-foreground mt-1">Respuestas Correctas</p>
           </CardContent>
           <CardFooter>
             <Button onClick={handlePlayAgain} className="w-full">
               <RotateCw className="mr-2 h-4 w-4" />
-              Play Again
+              Jugar de Nuevo
             </Button>
           </CardFooter>
         </Card>

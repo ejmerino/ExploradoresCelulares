@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
@@ -11,17 +10,15 @@ export function Hero() {
         <div className="grid items-center gap-6 lg:grid-cols-2 lg:gap-16">
           <div className="space-y-4">
             <h1 className="text-4xl font-bold tracking-tighter text-primary sm:text-5xl md:text-6xl font-headline">
-              Discover the Tiny World Inside You!
+              ¡Descubre el Pequeño Mundo Dentro de Ti!
             </h1>
             <p className="max-w-[600px] text-muted-foreground md:text-xl">
-              Welcome to Cell Explorers! A fun and interactive way for kids to
-              learn about the amazing building blocks of life. Are you ready
-              for an adventure?
+              ¡Bienvenido a Exploradores Celulares! Una forma divertida e interactiva para que los niños aprendan sobre los asombrosos componentes de la vida. ¿Estás listo para una aventura?
             </p>
             <div className="flex flex-col gap-2 min-[400px]:flex-row">
               <Button asChild size="lg" className="group">
                 <Link href="/quiz">
-                  Start Quiz
+                  Empezar Cuestionario
                   <ArrowRight className="ml-2 inline-block h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
               </Button>

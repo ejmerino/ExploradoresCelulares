@@ -9,7 +9,7 @@ export function Header() {
         <div className="mr-4 flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <Icons.Cell className="h-6 w-6 text-primary" />
-            <span className="font-bold sm:inline-block">Cell Explorers</span>
+            <span className="font-bold sm:inline-block">Exploradores Celulares</span>
           </Link>
         </div>
         <div className="flex flex-1 items-center justify-end">
